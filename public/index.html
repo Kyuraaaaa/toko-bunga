@@ -1,18 +1,23 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kembang — Toko Bunga Lokal</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
+  <!-- Navbar -->
   <header class="navbar no-print">
     <div class="container nav-content">
-      <a href="#" class="brand">Kembang<span>.</span></a>
+      <a href="#" class="brand">
+        <img src="logo.svg" alt="Logo Kembang" class="brand-logo" />
+        Kembang<span>.</span>
+      </a>
       <div class="nav-actions">
         <button id="btnMyOrders" class="btn btn-outline hidden">Histori Pesanan</button>
         <span id="userBadge" class="user-badge hidden"></span>
@@ -22,11 +27,26 @@
     </div>
   </header>
 
+  <!-- Hero Split-Layout Editorial -->
   <section class="hero no-print">
-    <div class="container">
-      <p class="eyebrow">Florist & Tanaman Hias</p>
-      <h1>Bunga segar yang dirangkai sederhana untuk momen sehari-hari.</h1>
-      <p class="subtitle">Pilih buket tangan, tanaman hias indoor, atau karangan ucapan dengan pengiriman hari yang sama.</p>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Florist & Tanaman Hias</p>
+        <h1>Ingat Bunga? Ingat</h1>
+        <p class="subtitle">
+          Bunga Pilihan dirawat seperti malika anak sendiri
+        </p>
+        <div class="hero-actions">
+          <a href="#katalog" class="btn btn-primary">Lihat Katalog</a>
+          <span class="hero-meta">Buka setiap hari · 08.00 – 19.00</span>
+        </div>
+      </div>
+      <div class="hero-image-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=85"
+          alt="Rangkaian bunga segar Kembang Florist"
+        />
+      </div>
     </div>
   </section>
 
@@ -92,19 +112,27 @@
   </section>
 
   <!-- Katalog -->
-  <main class="container main-section no-print">
-    <div class="filter-bar">
-      <button class="filter-btn active" data-category="Semua">Semua</button>
-      <button class="filter-btn" data-category="Buket">Buket</button>
-      <button class="filter-btn" data-category="Tanaman Hias">Tanaman Hias</button>
-      <button class="filter-btn" data-category="Karangan">Karangan</button>
+  <main id="katalog" class="container main-section no-print">
+    <div class="section-head">
+      <div>
+        <h2>Pilihan Hari Ini</h2>
+        <p>Pilih kategori untuk melihat stok yang siap dikirim.</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-category="Semua">Semua</button>
+        <button class="filter-btn" data-category="Buket">Buket</button>
+        <button class="filter-btn" data-category="Tanaman Hias">Tanaman Hias</button>
+        <button class="filter-btn" data-category="Karangan">Karangan</button>
+      </div>
     </div>
+
     <div id="catalogGrid" class="catalog-grid"></div>
   </main>
 
   <footer class="footer no-print">
-    <div class="container">
-      <p>&copy; 2026 Kembang Florist. Dibuat dengan sederhana.</p>
+    <div class="container footer-content">
+      <p>&copy; 2026 Kembang Florist.</p>
+      <p>Pengiriman instan & terencana setiap hari.</p>
     </div>
   </footer>
 
@@ -123,20 +151,20 @@
         <p id="loginError" class="error-text hidden"></p>
         <button type="submit" id="authSubmitBtn" class="btn btn-primary full-width">Masuk</button>
       </form>
-      <div style="text-align:center; margin: 14px 0; font-size:0.82rem; color:var(--muted);">atau</div>
+
+      <div class="divider-text">atau</div>
       <div id="g_id_onload"
-     data-client_id="490895697364-cmscgd3ntg4icevgu8mqo19bkgja5qis.apps.googleusercontent.com"
-     data-callback="handleGoogleLogin">
-     </div>
-    <div class="g_id_signin" data-type="standard" data-width="100%">
-    </div>
+           data-client_id="490895697364-cmscgd3ntg4icevgu8mqo19bkgja5qis.apps.googleusercontent.com"
+           data-callback="handleGoogleLogin">
+      </div>
+      <div class="g_id_signin" data-type="standard" data-width="100%"></div>
+
       <p class="auth-switch">
         <span id="authSwitchText">Belum punya akun?</span>
         <a href="#" id="authSwitchLink">Daftar akun user</a>
       </p>
     </div>
   </div>
-
 
   <!-- Modal Form Checkout User -->
   <div id="orderModal" class="modal hidden no-print">
