@@ -1,3 +1,12 @@
+const { OAuth2Client } = require('google-auth-library');
+
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '490895697364-cmscgd3ntg4icevgu8mqo19bkgja5qis.apps.googleusercontent.com';
+const client = new OAuth2Client(GOOGLE_CLIENT_ID);
+
+// Daftar email yang diizinkan jadi ADMIN (bisa tambah lebih dari satu)
+const ADMIN_EMAILS = [
+  'srimulyanira72@gmail.com'
+];
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -17,6 +26,45 @@ function requireAdmin(req, res, next) {
   next();
 }
 
+app.post('/api/auth/google', async (req, res) => {
+  try {
+    const { credential } = req.body;
+    const ticket = await client.verifyIdToken({
+      idToken: credential,
+      audience: GOOGLE_CLIENT_ID,
+    });
+    const payload = ticket.getPayload();
+    const email = payload.email;
+    const name = payload.name || email.split('@')[0];
+
+    // Cek apakah email termasuk Admin
+    const role = ADMIN_EMAILS.includes(email.toLowerCase()) ? 'admin' : 'user';
+
+    // Simpan / ambil user di database berdasarkan email
+    db.get('SELECT id, username, role FROM users WHERE username = ?', [email], (err, user) => {
+      if (err) return res.status(500).json({ error: err.message });
+      if (user) {
+        // Pastikan role selalu sinkron dengan ADMIN_EMAILS
+        if (user.role !== role) {
+          db.run('UPDATE users SET role = ? WHERE id = ?', [role, user.id]);
+          user.role = role;
+        }
+        return res.json({ user: { ...user, name } });
+      } else {
+        db.run(
+          'INSERT INTO users (username, password, role) VALUES (?, ?, ?)',
+          [email, 'GOOGLE_OAUTH_USER', role],
+          function (err2) {
+            if (err2) return res.status(500).json({ error: err2.message });
+            res.status(201).json({ user: { id: this.lastID, username: email, role, name } });
+          }
+        );
+      }
+    });
+  } catch (error) {
+    res.status(401).json({ error: 'Token Google tidak valid.' });
+  }
+});
 // LOGIN
 app.post('/api/login', (req, res) => {
   const { username, password } = req.body;
