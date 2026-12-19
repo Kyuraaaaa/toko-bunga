@@ -371,3 +371,20 @@ async function deleteFlower(id) {
   });
   if (res.ok) loadFlowers();
 }
+async function handleGoogleLogin(response) {
+  const res = await fetch('/api/auth/google', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ credential: response.credential })
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    alert(data.error || 'Login Google gagal.');
+    return;
+  }
+  currentUser = data.user;
+  localStorage.setItem('floristUser', JSON.stringify(currentUser));
+  closeModal('loginModal');
+  updateAuthUI();
+  renderFlowers();
+}
