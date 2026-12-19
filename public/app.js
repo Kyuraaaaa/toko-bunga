@@ -358,8 +358,27 @@ async function handleSaveFlower(e) {
     body: JSON.stringify(payload)
   });
   if (res.ok) {
-    closeModal('flowerModal');
-    loadFlowers();
+    const ADMIN_WA = '6281369100242'; 
+
+// ... di dalam if (res.ok) setelah data pesanan didapat:
+const resi = data.receipt_no || data.order_id || '-';
+const productName = selectedFlower ? selectedFlower.name : 'Produk Kembang';
+const totalPrice = selectedFlower
+  ? (selectedFlower.price * Number(qty)).toLocaleString('id-ID')
+  : '-';
+
+const message =
+  `Halo Admin Kembang , saya baru saja membuat pesanan:\n\n` +
+  `No. Resi: ${resi}\n` +
+  `Produk: ${productName}\n` +
+  `Jumlah: ${qty}\n` +
+  `Total: Rp ${totalPrice}\n\n` +
+  `Nama Penerima: ${name}\n` +
+  `No. WA: ${phone}\n` +
+  `Alamat: ${address}`;
+
+const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
+window.open(waUrl, '_blank');
   }
 }
 
