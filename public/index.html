@@ -69,6 +69,18 @@
         <h3>Daftar Pesanan Masuk</h3>
         <button class="close-btn" onclick="document.getElementById('adminOrdersSection').classList.add('hidden')">&times;</button>
       </div>
+      <!-- Tabel Pesanan Admin -->
+    <div id="adminOrdersSection" class="panel-box hidden">
+      <div class="panel-box-header">
+        <h3>Daftar Pesanan Masuk</h3>
+        <button class="close-btn" onclick="document.getElementById('adminOrdersSection').classList.add('hidden')">&times;</button>
+      </div>
+      
+      <!-- Ringkasan Omzet Bulan Ini -->
+      <div id="monthlyRevenueSummary" style="background: var(--soft-accent); border: 1px solid #D3E0D6; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <span style="font-size: 0.9rem; color: var(--muted);">Total Omzet Bulan Ini (Status Selesai):</span>
+        <strong id="monthlyRevenueAmount" style="font-size: 1.15rem; color: var(--accent);">Rp0</strong>
+      </div>
       <div class="table-wrap">
         <table class="data-table">
           <thead>
@@ -154,7 +166,7 @@
 
       <div class="divider-text">atau</div>
       <div id="g_id_onload"
-           data-client_id="490895697364-cmscgd3ntg4icevgu8mqo19bkgja5qis.apps.googleusercontent.com"
+           data-client_id="490895697364-cmscgd3ntg4icevgu8mqo19bkgja5q.apps.googleusercontent.com"
            data-callback="handleGoogleLogin">
       </div>
       <div class="g_id_signin" data-type="standard" data-width="100%"></div>
@@ -179,7 +191,7 @@
         <label>Nama Penerima</label>
         <input type="text" id="orderName" required placeholder="Nama lengkap penerima" />
         <label>No. WhatsApp</label>
-        <input type="text" id="orderPhone" required placeholder="08123XXXXXXXX" />
+        <input type="text" id="orderPhone" required placeholder="0812xxxxxxxx" />
         <label>Alamat Pengiriman Lengkap</label>
         <textarea id="orderAddress" rows="3" required placeholder="Jalan, No. Rumah, Kecamatan, Kota"></textarea>
         <label>Jumlah (Qty)</label>
