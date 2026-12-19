@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kembang — Toko Bunga Lokal</title>
@@ -122,12 +123,20 @@
         <p id="loginError" class="error-text hidden"></p>
         <button type="submit" id="authSubmitBtn" class="btn btn-primary full-width">Masuk</button>
       </form>
+      <div style="text-align:center; margin: 14px 0; font-size:0.82rem; color:var(--muted);">atau</div>
+      <div id="g_id_onload"
+     data-client_id="490895697364-cmscgd3ntg4icevgu8mqo19bkgja5qis.apps.googleusercontent.com"
+     data-callback="handleGoogleLogin">
+     </div>
+    <div class="g_id_signin" data-type="standard" data-width="100%">
+    </div>
       <p class="auth-switch">
         <span id="authSwitchText">Belum punya akun?</span>
         <a href="#" id="authSwitchLink">Daftar akun user</a>
       </p>
     </div>
   </div>
+
 
   <!-- Modal Form Checkout User -->
   <div id="orderModal" class="modal hidden no-print">
