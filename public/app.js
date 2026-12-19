@@ -249,6 +249,27 @@ async function loadUserOrders() {
   `).join('');
 }
 
+// Hitung total omzet pesanan "Selesai" di bulan & tahun sekarang
+function renderMonthlyRevenue() {
+  const now = new Date();
+  const currentMonth = now.getMonth();
+  const currentYear = now.getFullYear();
+
+  const totalOmzet = allOrdersAdmin
+    .filter(o => {
+      const orderDate = new Date(o.created_at);
+      return (
+        o.status === 'Selesai' &&
+        orderDate.getMonth() === currentMonth &&
+        orderDate.getFullYear() === currentYear
+      );
+    })
+    .reduce((sum, o) => sum + Number(o.total_price || 0), 0);
+
+  const el = document.getElementById('monthlyRevenueAmount');
+  if (el) el.textContent = formatRupiah(totalOmzet);
+}
+
 // === PESANAN & CETAK RESI ADMIN ===
 async function loadAdminOrders() {
   const sec = document.getElementById('adminOrdersSection');
@@ -256,6 +277,8 @@ async function loadAdminOrders() {
   const res = await fetch('/api/orders', { headers: { 'x-user-role': currentUser.role } });
   allOrdersAdmin = await res.json();
   const body = document.getElementById('adminOrdersBody');
+
+  renderMonthlyRevenue();
 
   if (allOrdersAdmin.length === 0) {
     body.innerHTML = `<tr><td colspan="6">Belum ada pesanan masuk.</td></tr>`;
@@ -283,13 +306,18 @@ async function loadAdminOrders() {
 }
 
 async function updateOrderStatus(orderId, status) {
-  await fetch(`/api/orders/${orderId}/status`, {
+  const res = await fetch(`/api/orders/${orderId}/status`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', 'x-user-role': currentUser.role },
     body: JSON.stringify({ status })
   });
+  if (res.ok) {
+    const order = allOrdersAdmin.find(item => item.id === orderId);
+    if (order) order.status = status;
+    renderMonthlyRevenue();
+  }
 }
-
+//cetak resi
 function printReceipt(orderId) {
   const o = allOrdersAdmin.find(item => item.id === orderId);
   if (!o) return;
@@ -315,8 +343,7 @@ function printReceipt(orderId) {
       </div>
       <div>
         <strong>Pengirim:</strong><br>
-        Kembang Florist<br>
-        Status: <strong>${o.status}</strong>
+        Kembang Florist
       </div>
     </div>
     <table class="receipt-table">
