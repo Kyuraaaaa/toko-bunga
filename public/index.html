@@ -121,13 +121,23 @@
     <div class="section-head">
       <div>
         <h2>Pilihan Hari Ini</h2>
-        <p>Pilih kategori untuk melihat stok yang siap dikirim.</p>
+        <p>Pilih kategori atau cari produk yang siap dikirim.</p>
       </div>
-      <div class="filter-bar">
-        <button class="filter-btn active" data-category="Semua">Semua</button>
-        <button class="filter-btn" data-category="Buket">Buket</button>
-        <button class="filter-btn" data-category="Tanaman Hias">Tanaman Hias</button>
-        <button class="filter-btn" data-category="Karangan">Karangan</button>
+      <div class="catalog-tools">
+        <div class="filter-bar">
+          <button class="filter-btn active" data-category="Semua">Semua</button>
+          <button class="filter-btn" data-category="Buket">Buket</button>
+          <button class="filter-btn" data-category="Tanaman Hias">Tanaman Hias</button>
+          <button class="filter-btn" data-category="Karangan">Karangan</button>
+        </div>
+        <div class="search-sort-bar">
+          <input type="text" id="searchInput" placeholder="Cari bunga..." class="search-input" />
+          <select id="sortSelect" class="sort-select">
+            <option value="default">Urutan Default</option>
+            <option value="price_asc">Harga: Terendah</option>
+            <option value="price_desc">Harga: Tertinggi</option>
+          </select>
+        </div>
       </div>
     </div>
 
