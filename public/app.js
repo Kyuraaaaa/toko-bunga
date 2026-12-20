@@ -237,11 +237,14 @@ async function handleCreateOrder(e) {
   const ADMIN_WA = '6281369100242';
   const productName = selectedFlower ? selectedFlower.name : 'Produk Kembang';
   const message =
-    `Halo Admin Kembang, saya baru saja membuat pesanan:\n\n` +
-    `No. Resi: ${data.receipt_no}\n` + `Produk: ${productName}\n` +
-    `Jumlah: ${qty}\n` + `Total: ${formatRupiah(data.total_price)}\n\n` +
-    `Nama Penerima: ${customerName}\n` +
-    `No. WA: ${customerPhone}\n` + `Alamat: ${shippingAddress}`;
+    'Halo Admin Kembang, saya baru saja membuat pesanan:\n\n' +
+    'No. Resi: ' + data.receipt_no + '\n' +
+    'Produk: ' + productName + '\n' +
+    'Jumlah: ' + qty + '\n' +
+    'Total: ' + formatRupiah(data.total_price) + '\n\n' +
+    'Nama Penerima: ' + customerName + '\n' +
+    'No. WA: ' + customerPhone + '\n' +
+    'Alamat: ' + shippingAddress;
 
   const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
   window.open(waUrl, '_blank');
