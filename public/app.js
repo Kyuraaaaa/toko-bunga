@@ -54,14 +54,6 @@ document.addEventListener('DOMContentLoaded', () => {
       activeCategory = btn.dataset.category;
       renderFlowers();
     };
-  });
-      if (sortOrder === 'price_asc') {
-        filtered.sort((a, b) => a.price - b.price);
-      } else if (sortOrder === 'price_desc') {
-        filtered.sort((a, b) => b.price - a.price);
-      }
-    };
-  });
 });
 
 function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
@@ -165,11 +157,6 @@ function renderFlowers() {
 
   if (filtered.length === 0) {
     grid.innerHTML = `<p style="color: var(--muted);">Belum ada produk yang cocok.</p>`;
-    return;
-  }
-
-  if (filtered.length === 0) {
-    grid.innerHTML = `<p style="color: var(--muted);">Belum ada produk di kategori ini.</p>`;
     return;
   }
 
