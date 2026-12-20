@@ -387,6 +387,65 @@ async function updateOrderStatus(orderId, status) {
   }
 }
 
+// === EXPORT LAPORAN PESANAN KE EXCEL / CSV ===
+function exportOrdersCSV() {
+  if (!allOrdersAdmin || allOrdersAdmin.length === 0) {
+    if (typeof showToast === 'function') {
+      showToast('Belum ada data pesanan untuk diunduh.', 'warning');
+    } else {
+      alert('Belum ada data pesanan untuk diunduh.');
+    }
+    return;
+  }
+
+  const headers = [
+    'No. Resi',
+    'Tanggal',
+    'Nama Pembeli',
+    'No. WhatsApp',
+    'Alamat Pengiriman',
+    'Produk',
+    'Qty',
+    'Total Harga',
+    'Status'
+  ];
+
+  const escapeCSV = (val) => {
+    const str = String(val ?? '').replace(/"/g, '""');
+    return `"${str}"`;
+  };
+
+  const rows = allOrdersAdmin.map(o => [
+    o.receipt_no,
+    new Date(o.created_at).toLocaleDateString('id-ID'),
+    o.customer_name,
+    o.customer_phone,
+    o.shipping_address,
+    o.flower_name,
+    o.qty,
+    o.total_price,
+    o.status
+  ].map(escapeCSV).join(','));
+
+  // \uFEFF = BOM UTF-8 agar langsung rapi saat dibuka di Microsoft Excel
+  const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement('a');
+  const today = new Date().toISOString().split('T')[0];
+  link.href = url;
+  link.download = `laporan-pesanan-kembang-${today}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+
+  if (typeof showToast === 'function') {
+    showToast('Laporan pesanan berhasil diunduh!');
+  }
+}
+
 function printReceipt(orderId) {
   const o = allOrdersAdmin.find(item => item.id === orderId);
   if (!o) return;
