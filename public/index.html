@@ -246,8 +246,11 @@
         </div>
         <label>Harga (Rp)</label>
         <input type="number" id="flowerPrice" required min="1000" />
-        <label>URL Gambar</label>
-        <input type="url" id="flowerImage" />
+        <label for="flowerImage">URL Gambar (opsional jika upload foto)</label>
+        <input type="text" id="flowerImage" placeholder="https://... atau upload di bawah" />
+        <label for="flowerImageFile">Upload dari Galeri / Kamera</label>
+        <input type="file" id="flowerImageFile" accept="image/*" capture="environment" />
+        <img id="flowerImagePreview" src="" alt="Preview" class="hidden" style="width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; margin-top: 8px;" />
         <label>Deskripsi Singkat</label>
         <textarea id="flowerDesc" rows="3"></textarea>
         <button type="submit" class="btn btn-primary full-width">Simpan Katalog</button>
