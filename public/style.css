@@ -719,3 +719,53 @@ form input:focus, form select:focus, form textarea:focus {
 .stat-value.accent {
   color: var(--accent);
 }
+
+/* === NOTIFIKASI TOAST === */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast {
+  background: #1F2A22;
+  color: #FFFFFF;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  max-width: 320px;
+  line-height: 1.4;
+  border-left: 4px solid var(--accent);
+  animation: toastSlideIn 0.25s ease forwards;
+}
+
+.toast.error {
+  border-left-color: #D9534F;
+}
+
+.toast.warning {
+  border-left-color: #F0AD4E;
+}
+
+.toast.fade-out {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
