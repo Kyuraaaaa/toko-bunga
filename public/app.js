@@ -11,6 +11,7 @@ const formatRupiah = (num) => 'Rp' + Number(num).toLocaleString('id-ID');
 document.addEventListener('DOMContentLoaded', () => {
   updateAuthUI();
   loadFlowers();
+
   const searchInput = document.getElementById('searchInput');
   if (searchInput) {
     searchInput.oninput = (e) => {
@@ -54,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
       activeCategory = btn.dataset.category;
       renderFlowers();
     };
+  });
 });
 
 function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
@@ -162,7 +164,7 @@ function renderFlowers() {
 
   grid.innerHTML = filtered.map(f => `
     <article class="card">
-      <img src="${f.image_url || 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80'}" alt="${f.name}" />
+      <img src="${f.image_url \vert{}\vert{} 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80'}" alt="${f.name}" />
       <div class="card-body">
         <span class="card-category">${f.category}</span>
         <h3 class="card-title">${f.name}</h3>
@@ -199,7 +201,7 @@ function openOrderModal(flowerId) {
   document.getElementById('orderForm').reset();
   document.getElementById('orderFlowerId').value = f.id;
   document.getElementById('orderQty').max = f.stock;
-  document.getElementById('orderSummary').innerHTML = `<strong>${f.name}</strong> — ${formatRupiah(f.price)} (Tersedia: ${f.stock})`;
+  document.getElementById('orderSummary').innerHTML = `<strong>${f.name}</strong> — ${formatRupiah(f.price)} (Tersedia:${f.stock})`;
   openModal('orderModal');
 }
 
@@ -232,238 +234,16 @@ async function handleCreateOrder(e) {
 
   closeModal('orderModal');
 
-  // === KIRIM OTOMATIS KE WHATSAPP ADMIN ===
   const ADMIN_WA = '6281369100242';
   const productName = selectedFlower ? selectedFlower.name : 'Produk Kembang';
   const message =
     `Halo Admin Kembang, saya baru saja membuat pesanan:\n\n` +
-    `No. Resi: ${data.receipt_no}\n` +
-    `Produk: ${productName}\n` +
-    `Jumlah: ${qty}\n` +
-    `Total: ${formatRupiah(data.total_price)}\n\n` +
+    `No. Resi: ${data.receipt_no}\n` + `Produk: ${productName}\n` +
+    `Jumlah: ${qty}\n` + `Total: ${formatRupiah(data.total_price)}\n\n` +
     `Nama Penerima: ${customerName}\n` +
-    `No. WA: ${customerPhone}\n` +
-    `Alamat: ${shippingAddress}`;
+    `No. WA: ${customerPhone}\n` + `Alamat: ${shippingAddress}`;
 
   const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
   window.open(waUrl, '_blank');
 
-  alert(`Pesanan berhasil dibuat!\nNo. Resi: ${data.receipt_no}\nTotal: ${formatRupiah(data.total_price)}`);
-  loadFlowers();
-  loadUserOrders();
-}
-
-// === HISTORI PESANAN USER ===
-async function loadUserOrders() {
-  const sec = document.getElementById('userOrdersSection');
-  sec.classList.remove('hidden');
-  const res = await fetch(`/api/orders/my/${currentUser.id}`);
-  const orders = await res.json();
-  const body = document.getElementById('userOrdersBody');
-
-  if (orders.length === 0) {
-    body.innerHTML = `<tr><td colspan="5">Belum ada histori pesanan.</td></tr>`;
-    return;
-  }
-
-  body.innerHTML = orders.map(o => `
-    <tr>
-      <td><strong>${o.receipt_no}</strong></td>
-      <td>${new Date(o.created_at).toLocaleDateString('id-ID')}</td>
-      <td>${o.flower_name} (${o.qty}x)</td>
-      <td>${formatRupiah(o.total_price)}</td>
-      <td><span class="status-badge">${o.status}</span></td>
-    </tr>
-  `).join('');
-}
-
-// Hitung total omzet pesanan "Selesai" di bulan & tahun sekarang
-function renderMonthlyRevenue() {
-  const now = new Date();
-  const currentMonth = now.getMonth();
-  const currentYear = now.getFullYear();
-
-  const totalOmzet = allOrdersAdmin
-    .filter(o => {
-      const orderDate = new Date(o.created_at);
-      return (
-        o.status === 'Selesai' &&
-        orderDate.getMonth() === currentMonth &&
-        orderDate.getFullYear() === currentYear
-      );
-    })
-    .reduce((sum, o) => sum + Number(o.total_price || 0), 0);
-
-  const el = document.getElementById('monthlyRevenueAmount');
-  if (el) el.textContent = formatRupiah(totalOmzet);
-}
-
-// === PESANAN & CETAK RESI ADMIN ===
-async function loadAdminOrders() {
-  const sec = document.getElementById('adminOrdersSection');
-  sec.classList.remove('hidden');
-  const res = await fetch('/api/orders', { headers: { 'x-user-role': currentUser.role } });
-  allOrdersAdmin = await res.json();
-  const body = document.getElementById('adminOrdersBody');
-
-  renderMonthlyRevenue();
-
-  if (allOrdersAdmin.length === 0) {
-    body.innerHTML = `<tr><td colspan="6">Belum ada pesanan masuk.</td></tr>`;
-    return;
-  }
-
-  body.innerHTML = allOrdersAdmin.map(o => `
-    <tr>
-      <td><strong>${o.receipt_no}</strong></td>
-      <td>${o.customer_name}<br><small>${o.customer_phone}</small></td>
-      <td>${o.flower_name} (${o.qty}x)</td>
-      <td>${formatRupiah(o.total_price)}</td>
-      <td>
-        <select class="status-select" onchange="updateOrderStatus(${o.id}, this.value)">
-          ${['Menunggu Konfirmasi', 'Diproses', 'Dikirim', 'Selesai'].map(st =>
-            `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`
-          ).join('')}
-        </select>
-      </td>
-      <td>
-        <button class="btn btn-outline" onclick="printReceipt(${o.id})">Cetak Resi</button>
-      </td>
-    </tr>
-  `).join('');
-}
-
-async function updateOrderStatus(orderId, status) {
-  const res = await fetch(`/api/orders/${orderId}/status`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json', 'x-user-role': currentUser.role },
-    body: JSON.stringify({ status })
-  });
-  if (res.ok) {
-    const order = allOrdersAdmin.find(item => item.id === orderId);
-    if (order) order.status = status;
-    renderMonthlyRevenue();
-  }
-}
-//cetak resi
-function printReceipt(orderId) {
-  const o = allOrdersAdmin.find(item => item.id === orderId);
-  if (!o) return;
-
-  const area = document.getElementById('printReceiptArea');
-  area.innerHTML = `
-    <div class="receipt-header">
-      <div>
-        <h1>Kembang.</h1>
-        <p>Florist & Tanaman Hias — Resi Pengiriman Resmi</p>
-      </div>
-      <div style="text-align:right;">
-        <strong>No. Resi: ${o.receipt_no}</strong><br>
-        <span>Tanggal: ${new Date(o.created_at).toLocaleDateString('id-ID')}</span>
-      </div>
-    </div>
-    <div class="receipt-grid">
-      <div>
-        <strong>Penerima:</strong><br>
-        ${o.customer_name}<br>
-        ${o.customer_phone}<br>
-        ${o.shipping_address}
-      </div>
-      <div>
-        <strong>Pengirim:</strong><br>
-        Kembang Florist
-      </div>
-    </div>
-    <table class="receipt-table">
-      <thead>
-        <tr>
-          <th>Deskripsi Produk</th>
-          <th>Qty</th>
-          <th>Total Harga</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>${o.flower_name}</td>
-          <td>${o.qty}</td>
-          <td>${formatRupiah(o.total_price)}</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="receipt-footer">
-      <span>Terima kasih telah berbelanja di Kembang Florist.</span>
-      <span>Dicetak oleh Admin</span>
-    </div>
-  `;
-  window.print();
-}
-
-// === CRUD BUNGA ADMIN ===
-function openAddModal() {
-  document.getElementById('flowerModalTitle').textContent = 'Tambah Bunga Baru';
-  document.getElementById('flowerForm').reset();
-  document.getElementById('flowerId').value = '';
-  openModal('flowerModal');
-}
-
-function openEditModal(id) {
-  const f = allFlowers.find(item => item.id === id);
-  if (!f) return;
-  document.getElementById('flowerModalTitle').textContent = 'Edit Katalog Bunga';
-  document.getElementById('flowerId').value = f.id;
-  document.getElementById('flowerName').value = f.name;
-  document.getElementById('flowerCategory').value = f.category;
-  document.getElementById('flowerPrice').value = f.price;
-  document.getElementById('flowerStock').value = f.stock;
-  document.getElementById('flowerImage').value = f.image_url || '';
-  document.getElementById('flowerDesc').value = f.description || '';
-  openModal('flowerModal');
-}
-
-async function handleSaveFlower(e) {
-  e.preventDefault();
-  const id = document.getElementById('flowerId').value;
-  const payload = {
-    name: document.getElementById('flowerName').value,
-    category: document.getElementById('flowerCategory').value,
-    price: Number(document.getElementById('flowerPrice').value),
-    stock: Number(document.getElementById('flowerStock').value),
-    image_url: document.getElementById('flowerImage').value,
-    description: document.getElementById('flowerDesc').value
-  };
-  const res = await fetch(id ? `/api/flowers/${id}` : '/api/flowers', {
-    method: id ? 'PUT' : 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-user-role': currentUser.role },
-    body: JSON.stringify(payload)
-  });
-  if (res.ok) {
-    closeModal('flowerModal');
-    loadFlowers();
-  }
-}
-
-async function deleteFlower(id) {
-  if (!confirm('Yakin ingin menghapus bunga ini dari katalog?')) return;
-  const res = await fetch(`/api/flowers/${id}`, {
-    method: 'DELETE',
-    headers: { 'x-user-role': currentUser.role }
-  });
-  if (res.ok) loadFlowers();
-}
-async function handleGoogleLogin(response) {
-  const res = await fetch('/api/auth/google', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ credential: response.credential })
-  });
-  const data = await res.json();
-  if (!res.ok) {
-    alert(data.error || 'Login Google gagal.');
-    return;
-  }
-  currentUser = data.user;
-  localStorage.setItem('floristUser', JSON.stringify(currentUser));
-  closeModal('loginModal');
-  updateAuthUI();
-  renderFlowers();
-}
+  alert(`Pesanan berhasil dibuat!\nNo. Resi: ${data.receipt_no}\nTotal: ${formatRupiah(data.total_price)}`); loadFlowers(); loadUserOrders(); }  // === HISTORI PESANAN USER === async function loadUserOrders() { const sec = document.getElementById('userOrdersSection'); sec.classList.remove('hidden'); const res = await fetch(`/api/orders/my/${
