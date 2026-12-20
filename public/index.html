@@ -64,9 +64,12 @@
     </div>
       <!-- Tabel Pesanan Admin -->
     <div id="adminOrdersSection" class="panel-box hidden">
-      <div class="panel-box-header">
-        <h3>Daftar Pesanan Masuk</h3>
-        <button class="close-btn" onclick="document.getElementById('adminOrdersSection').classList.add('hidden')">&times;</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 style="margin: 0;">Daftar Pesanan Masuk</h2>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button type="button" class="btn btn-outline" onclick="exportOrdersCSV()">Download Laporan (CSV)</button>
+          <button type="button" class="btn-close" onclick="document.getElementById('adminOrdersSection').classList.add('hidden')">&times;</button>
+        </div>
       </div>
       
  <!-- Ringkasan Statistik Admin -->
