@@ -217,6 +217,12 @@ function openOrderModal(flowerId) {
   document.getElementById('orderQty').max = f.stock;
   document.getElementById('orderSummary').innerHTML = `<strong>${f.name}</strong> — ${formatRupiah(f.price)} (Tersedia:${f.stock})`;
   openModal('orderModal');
+  const dateInput = document.getElementById('orderDeliveryDate');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+  }
 }
 
 async function handleCreateOrder(e) {
@@ -227,6 +233,15 @@ async function handleCreateOrder(e) {
   const customerName = document.getElementById('orderName').value.trim();
   const customerPhone = document.getElementById('orderPhone').value.trim();
   const shippingAddress = document.getElementById('orderAddress').value.trim();
+
+  const deliveryDateRaw = document.getElementById('orderDeliveryDate')
+    ? document.getElementById('orderDeliveryDate').value
+    : '';
+  const deliveryDate = deliveryDateRaw
+    ? new Date(deliveryDateRaw + 'T00:00:00').toLocaleDateString('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      })
+    : '-';
 
   const payload = {
     user_id: currentUser.id,
@@ -255,7 +270,8 @@ async function handleCreateOrder(e) {
     'No. Resi: ' + data.receipt_no + '\n' +
     'Produk: ' + productName + '\n' +
     'Jumlah: ' + qty + '\n' +
-    'Total: ' + formatRupiah(data.total_price) + '\n\n' +
+    'Total: ' + formatRupiah(data.total_price) + '\n' +
+    'Jadwal Kirim: ' + deliveryDate + '\n\n' +
     'Nama Penerima: ' + customerName + '\n' +
     'No. WA: ' + customerPhone + '\n' +
     'Alamat: ' + shippingAddress;
