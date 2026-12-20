@@ -11,6 +11,21 @@ const formatRupiah = (num) => 'Rp' + Number(num).toLocaleString('id-ID');
 document.addEventListener('DOMContentLoaded', () => {
   updateAuthUI();
   loadFlowers();
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput) {
+    searchInput.oninput = (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderFlowers();
+    };
+  }
+
+  const sortSelect = document.getElementById('sortSelect');
+  if (sortSelect) {
+    sortSelect.onchange = (e) => {
+      sortOrder = e.target.value;
+      renderFlowers();
+    };
+  }
 
   document.getElementById('btnOpenLogin').onclick = () => {
     isRegisterMode = false;
@@ -37,7 +52,22 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       activeCategory = btn.dataset.category;
-      renderFlowers();
+      function renderFlowers() {
+      const grid = document.getElementById('catalogGrid');
+      const isAdmin = currentUser && currentUser.role === 'admin';
+      
+      let filtered = allFlowers.filter(f => {
+        const matchCategory = activeCategory === 'Semua' || f.category === activeCategory;
+        const matchSearch = f.name.toLowerCase().includes(searchQuery) ||
+                            (f.description && f.description.toLowerCase().includes(searchQuery));
+        return matchCategory && matchSearch;
+      });
+    
+      if (sortOrder === 'price_asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortOrder === 'price_desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      }
     };
   });
 });
