@@ -922,3 +922,107 @@ h1, h2, h3, .logo, .brand-name {
     padding: 40px 18px 44px;
   }
 }
+/* === ANIMASI AKAR MENJALAR & DAUN JATUH === */
+.hero-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Sulur / Akar Kiri & Kanan */
+.hero-vine {
+  position: absolute;
+  bottom: 0;
+  width: 170px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vine-left { left: 0; }
+.vine-right { right: 0; }
+
+.vine-path {
+  stroke-dasharray: 650;
+  stroke-dashoffset: 650;
+  animation: drawVine 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vine-leaf {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: growLeaf 0.8s ease forwards;
+}
+
+.vine-leaf.l1 { animation-delay: 0.9s; }
+.vine-leaf.l2 { animation-delay: 1.5s; }
+.vine-leaf.l3 { animation-delay: 2.1s; }
+.vine-leaf.l4 { animation-delay: 2.7s; }
+
+@keyframes drawVine {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes growLeaf {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+}
+
+/* Daun Jatuh */
+.falling-leaves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.leaf-drop {
+  position: absolute;
+  top: -30px;
+  width: 14px;
+  height: 22px;
+  background: linear-gradient(135deg, #5C8667, #2D4A36);
+  border-radius: 0 70% 0 70%;
+  opacity: 0.45;
+  animation: fallAndSway linear infinite;
+}
+
+@keyframes fallAndSway {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(180px) translateX(35px) rotate(140deg);
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(420px) translateX(-25px) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+/* Sembunyikan sulur besar di layar HP agar teks tetap lega */
+@media (max-width: 768px) {
+  .hero-vine {
+    width: 90px;
+    opacity: 0.6;
+  }
+}
