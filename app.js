@@ -52,17 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       activeCategory = btn.dataset.category;
-      function renderFlowers() {
-      const grid = document.getElementById('catalogGrid');
-      const isAdmin = currentUser && currentUser.role === 'admin';
-      
-      let filtered = allFlowers.filter(f => {
-        const matchCategory = activeCategory === 'Semua' || f.category === activeCategory;
-        const matchSearch = f.name.toLowerCase().includes(searchQuery) ||
-                            (f.description && f.description.toLowerCase().includes(searchQuery));
-        return matchCategory && matchSearch;
-      });
-    
+      renderFlowers();
+    };
+  });
       if (sortOrder === 'price_asc') {
         filtered.sort((a, b) => a.price - b.price);
       } else if (sortOrder === 'price_desc') {
@@ -157,7 +149,24 @@ async function loadFlowers() {
 function renderFlowers() {
   const grid = document.getElementById('catalogGrid');
   const isAdmin = currentUser && currentUser.role === 'admin';
-  const filtered = activeCategory === 'Semua' ? allFlowers : allFlowers.filter(f => f.category === activeCategory);
+
+  let filtered = allFlowers.filter(f => {
+    const matchCategory = activeCategory === 'Semua' || f.category === activeCategory;
+    const matchSearch = f.name.toLowerCase().includes(searchQuery) ||
+                        (f.description && f.description.toLowerCase().includes(searchQuery));
+    return matchCategory && matchSearch;
+  });
+
+  if (sortOrder === 'price_asc') {
+    filtered.sort((a, b) => a.price - b.price);
+  } else if (sortOrder === 'price_desc') {
+    filtered.sort((a, b) => b.price - a.price);
+  }
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<p style="color: var(--muted);">Belum ada produk yang cocok.</p>`;
+    return;
+  }
 
   if (filtered.length === 0) {
     grid.innerHTML = `<p style="color: var(--muted);">Belum ada produk di kategori ini.</p>`;
