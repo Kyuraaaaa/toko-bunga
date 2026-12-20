@@ -1,3 +1,5 @@
+let searchQuery = '';
+let sortOrder = 'default';
 let allFlowers = [];
 let allOrdersAdmin = [];
 let currentUser = JSON.parse(localStorage.getItem('floristUser')) || null;
