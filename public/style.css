@@ -769,3 +769,82 @@ form input:focus, form select:focus, form textarea:focus {
     transform: translateY(0);
   }
 }
+/* === POLES DESIGN MODERN & ELEGAN === */
+
+/* 1. Scroll halus & transisi global */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 2. Header Glassmorphism saat di-scroll */
+header, .navbar {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(31, 42, 34, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+/* 3. Kartu Produk Lebih Elegan + Efek Zoom Foto */
+.card, .product-card {
+  border-radius: 16px !important;
+  border: 1px solid rgba(31, 42, 34, 0.07) !important;
+  box-shadow: 0 4px 16px rgba(31, 42, 34, 0.04);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease !important;
+  overflow: hidden;
+}
+
+.card:hover, .product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(31, 42, 34, 0.10) !important;
+}
+
+.card img, .product-card img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover img, .product-card:hover img {
+  transform: scale(1.06);
+}
+
+/* 4. Kartu Statistik Admin */
+.stat-card {
+  border-radius: 14px !important;
+  border: 1px solid rgba(31, 42, 34, 0.06) !important;
+  border-left: 4px solid #2D4A36 !important;
+  box-shadow: 0 4px 14px rgba(31, 42, 34, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(31, 42, 34, 0.08);
+}
+
+/* 5. Panel Box Admin & Modal lebih halus */
+.panel-box, .modal-content {
+  border-radius: 18px !important;
+  box-shadow: 0 12px 36px rgba(31, 42, 34, 0.08) !important;
+}
+
+/* 6. Tombol & Input lebih smooth */
+.btn {
+  border-radius: 10px !important;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 16px rgba(45, 74, 54, 0.25);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none !important;
+  border-color: #2D4A36 !important;
+  box-shadow: 0 0 0 3px rgba(45, 74, 54, 0.12) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
