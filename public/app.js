@@ -162,9 +162,9 @@ function renderFlowers() {
     return;
   }
 
-  grid.innerHTML = filtered.map(f => `
+grid.innerHTML = filtered.map(f => `
     <article class="card">
-      <img src="${f.image_url \vert{}\vert{} 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80'}" alt="${f.name}" />
+      <img src="${f.image_url || 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80'}" alt="${f.name}" />
       <div class="card-body">
         <span class="card-category">${f.category}</span>
         <h3 class="card-title">${f.name}</h3>
