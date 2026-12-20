@@ -263,7 +263,7 @@ async function handleCreateOrder(e) {
   const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`;
   window.open(waUrl, '_blank');
 
- alert(`Pesanan berhasil dibuat!\nNo. Resi: ${data.receipt_no}\nTotal: ${formatRupiah(data.total_price)}`);
+ showToast(`Pesanan dibuat! Resi: ${data.receipt_no} (${formatRupiah(data.total_price)})`);
   loadFlowers();
   loadUserOrders();
 }
