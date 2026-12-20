@@ -25,6 +25,20 @@ const formatRupiah = (num) => 'Rp' + Number(num).toLocaleString('id-ID');
 document.addEventListener('DOMContentLoaded', () => {
   updateAuthUI();
   loadFlowers();
+  
+  const leavesContainer = document.getElementById('fallingLeaves');
+  if (leavesContainer) {
+    for (let i = 0; i < 10; i++) {
+      const leaf = document.createElement('span');
+      leaf.className = 'leaf-drop';
+      leaf.style.left = Math.random() * 100 + '%';
+      leaf.style.animationDuration = (7 + Math.random() * 6) + 's';
+      leaf.style.animationDelay = (Math.random() * 6) + 's';
+      const scale = 0.6 + Math.random() * 0.7;
+      leaf.style.transform = `scale(${scale})`;
+      leavesContainer.appendChild(leaf);
+    }
+  }
 
 const flowerImageFile = document.getElementById('flowerImageFile');
   if (flowerImageFile) {
