@@ -1,11 +1,11 @@
 :root {
-  --bg: #FBFBF8;           /* Putih gading bersih */
+  --bg: #FBFBF8;          
   --surface: #FFFFFF;
-  --text: #1F241F;         /* Hijau-arang gelap, lebih organik */
+  --text: #1F241F;        
   --muted: #646C64;
-  --accent: #2D5A3D;       /* Hijau daun segar */
+  --accent: #2D5A3D;       
   --accent-hover: #21442D;
-  --soft-accent: #EAF1EC;  /* Latar hijau lembut */
+  --soft-accent: #EAF1EC; 
   --border: #E4E6E0;
   --danger: #B43E3E;
 }
