@@ -6,6 +6,20 @@ let currentUser = JSON.parse(localStorage.getItem('floristUser')) || null;
 let activeCategory = 'Semua';
 let isRegisterMode = false;
 
+function showToast(message, type = 'success') {
+  const container = document.getElementById('toastContainer');
+  if (!container) return;
+
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add('fade-out');
+    setTimeout(() => toast.remove(), 260);
+  }, 3200);
+}
 const formatRupiah = (num) => 'Rp' + Number(num).toLocaleString('id-ID');
 
 document.addEventListener('DOMContentLoaded', () => {
