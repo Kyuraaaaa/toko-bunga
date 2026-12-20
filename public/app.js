@@ -26,19 +26,38 @@ document.addEventListener('DOMContentLoaded', () => {
   updateAuthUI();
   loadFlowers();
 
-  const searchInput = document.getElementById('searchInput');
-  if (searchInput) {
-    searchInput.oninput = (e) => {
-      searchQuery = e.target.value.toLowerCase().trim();
-      renderFlowers();
-    };
-  }
+const flowerImageFile = document.getElementById('flowerImageFile');
+  if (flowerImageFile) {
+    flowerImageFile.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
 
-  const sortSelect = document.getElementById('sortSelect');
-  if (sortSelect) {
-    sortSelect.onchange = (e) => {
-      sortOrder = e.target.value;
-      renderFlowers();
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 800;
+          const scale = img.width > MAX_WIDTH ? MAX_WIDTH / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          // Kompres jadi JPEG kualitas 75% agar ringan di SQLite
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+          document.getElementById('flowerImage').value = dataUrl;
+
+          const preview = document.getElementById('flowerImagePreview');
+          if (preview) {
+            preview.src = dataUrl;
+            preview.classList.remove('hidden');
+          }
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
     };
   }
 
@@ -517,6 +536,17 @@ function openEditModal(id) {
   document.getElementById('flowerStock').value = f.stock;
   document.getElementById('flowerImage').value = f.image_url || '';
   document.getElementById('flowerDesc').value = f.description || '';
+  openModal('flowerModal');
+  const preview = document.getElementById('flowerImagePreview');
+  if (preview) {
+    if (f.image_url) {
+      preview.src = f.image_url;
+      preview.classList.remove('hidden');
+    } else {
+      preview.src = '';
+      preview.classList.add('hidden');
+    }
+  }
   openModal('flowerModal');
 }
 
