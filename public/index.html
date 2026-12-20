@@ -69,10 +69,20 @@
         <button class="close-btn" onclick="document.getElementById('adminOrdersSection').classList.add('hidden')">&times;</button>
       </div>
       
-      <!-- Ringkasan Omzet Bulan Ini -->
-      <div id="monthlyRevenueSummary" style="background: var(--soft-accent); border: 1px solid #D3E0D6; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-        <span style="font-size: 0.9rem; color: var(--muted);">Total Omzet Bulan Ini (Status Selesai):</span>
-        <strong id="monthlyRevenueAmount" style="font-size: 1.15rem; color: var(--accent);">Rp0</strong>
+ <!-- Ringkasan Statistik Admin -->
+      <div class="admin-stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Omzet Bulan Ini</span>
+          <strong id="monthlyRevenueAmount" class="stat-value accent">Rp0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Pesanan Masuk</span>
+          <strong id="statTotalOrders" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Perlu Diproses</span>
+          <strong id="statPendingOrders" class="stat-value">0</strong>
+        </div>
       </div>
       <div class="table-wrap">
         <table class="data-table">
