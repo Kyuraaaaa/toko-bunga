@@ -848,3 +848,77 @@ input:focus, textarea:focus, select:focus {
   box-shadow: 0 0 0 3px rgba(45, 74, 54, 0.12) !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+/* === TIPOGRAFI BUTIK FLORIST === */
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  color: #1F2A22;
+  background-color: #FAF9F6;
+}
+
+h1, h2, h3, .logo, .brand-name {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  letter-spacing: -0.02em;
+}
+
+/* === HERO BANNER === */
+.hero-banner {
+  background: linear-gradient(135deg, #EEF3EE 0%, #F7F4EC 55%, #E7EFE8 100%);
+  border-bottom: 1px solid rgba(31, 42, 34, 0.06);
+  padding: 56px 24px 60px;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.hero-content {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2D4A36;
+  background: rgba(45, 74, 54, 0.09);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.hero-banner h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.18;
+  color: #1F2A22;
+  margin: 0 0 16px;
+}
+
+.hero-banner h1 em {
+  font-style: italic;
+  color: #2D4A36;
+  font-weight: 500;
+}
+
+.hero-banner p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #4A5A4E;
+  margin: 0 auto 26px;
+  max-width: 540px;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 12px 28px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Responsif untuk layar HP */
+@media (max-width: 640px) {
+  .hero-banner {
+    padding: 40px 18px 44px;
+  }
+}
