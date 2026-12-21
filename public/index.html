@@ -71,6 +71,7 @@
       <div class="admin-buttons">
         <button id="btnViewOrders" class="btn btn-outline">Daftar Pesanan</button>
         <button id="btnAddFlower" class="btn btn-primary">+ Tambah Bunga</button>
+        <button type="button" class="btn btn-outline" onclick="openDatabaseViewer()">Lihat Database</button>
       </div>
     </div>
       <!-- Tabel Pesanan Admin -->
@@ -229,7 +230,18 @@
       </form>
     </div>
   </div>
-
+<!-- Modal Database Viewer (Khusus Admin) -->
+  <div id="dbViewerModal" class="modal hidden no-print">
+    <div class="modal-content" style="max-width: 920px; width: 95%; max-height: 85vh; overflow-y: auto;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 style="margin: 0;">Isi Database SQLite (Live)</h2>
+        <button type="button" class="btn-close" onclick="closeModal('dbViewerModal')">&times;</button>
+      </div>
+      <div id="dbViewerContent">
+        <p style="color: #666;">Memuat data...</p>
+      </div>
+    </div>
+  </div>
   <!-- Modal Tambah/Edit Bunga (Admin) -->
   <div id="flowerModal" class="modal hidden no-print">
     <div class="modal-card">
