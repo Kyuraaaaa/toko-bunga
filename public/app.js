@@ -612,3 +612,66 @@ async function handleGoogleLogin(response) {
   updateAuthUI();
   renderFlowers();
 }
+// === DATABASE VIEWER (KHUSUS ADMIN) ===
+async function openDatabaseViewer() {
+  openModal('dbViewerModal');
+  const container = document.getElementById('dbViewerContent');
+  container.innerHTML = '<p style="color:#666;">Memuat isi database dari server...</p>';
+
+  try {
+    const res = await fetch('/api/admin/database', {
+      headers: { 'x-user-role': currentUser ? currentUser.role : '' }
+    });
+    if (!res.ok) {
+      container.innerHTML = '<p style="color:#b91c1c;">Gagal memuat database (khusus admin).</p>';
+      return;
+    }
+
+    const data = await res.json();
+    const tableNames = Object.keys(data);
+
+    if (tableNames.length === 0) {
+      container.innerHTML = '<p>Tidak ada tabel ditemukan.</p>';
+      return;
+    }
+
+    container.innerHTML = tableNames.map(tableName => {
+      const rows = data[tableName];
+      if (!rows || rows.length === 0) {
+        return `<div style="margin-bottom:24px;">
+          <h3 style="margin-bottom:8px;">Tabel: <code>${tableName}</code> (0 baris)</h3>
+          <p style="color:#666; font-size:0.9rem;">Tabel kosong.</p>
+        </div>`;
+      }
+
+      const cols = Object.keys(rows[0]);
+      const thead = cols.map(c => `<th style="text-align:left; padding:8px; border-bottom:2px solid #e5e7eb; white-space:nowrap;">${c}</th>`).join('');
+      const tbody = rows.map(row => {
+        const tds = cols.map(c => {
+          let val = row[c] ?? '';
+          if (typeof val === 'string' && val.startsWith('data:image')) {
+            val = '[Base64 Image]';
+          } else if (typeof val === 'string' && val.length > 60) {
+            val = val.slice(0, 60) + '...';
+          }
+          return `<td style="padding:8px; border-bottom:1px solid #f3f4f6; font-size:0.85rem; white-space:nowrap;">${String(val).replace(/</g, '&lt;')}</td>`;
+        }).join('');
+        return `<tr>${tds}</tr>`;
+      }).join('');
+
+      return `
+        <div style="margin-bottom:28px;">
+          <h3 style="margin-bottom:8px;">Tabel: <code>${tableName}</code> (${rows.length} baris)</h3>
+          <div style="overflow-x:auto; border:1px solid #e5e7eb; border-radius:10px;">
+            <table style="width:100%; border-collapse:collapse;">
+              <thead style="background:#f9fafb;"><tr>${thead}</tr></thead>
+              <tbody>${tbody}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }).join('');
+  } catch (err) {
+    container.innerHTML = '<p style="color:#b91c1c;">Terjadi kesalahan koneksi.</p>';
+  }
+}
