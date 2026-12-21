@@ -189,6 +189,31 @@ app.put('/api/orders/:id/status', requireAdmin, (req, res) => {
   });
 });
 
+// === DATABASE VIEWER (KHUSUS ADMIN) ===
+app.get('/api/admin/database', (req, res) => {
+  const role = req.headers['x-user-role'];
+  if (role !== 'admin') {
+    return res.status(403).json({ error: 'Akses ditolak. Khusus Admin.' });
+  }
+
+  db.all("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'", [], (err, tables) => {
+    if (err) return res.status(500).json({ error: err.message });
+
+    const result = {};
+    if (!tables || tables.length === 0) return res.json(result);
+
+    let pending = tables.length;
+    tables.forEach((t) => {
+      db.all(`SELECT * FROM "${t.name}" LIMIT 100`, [], (err2, rows) => {
+        result[t.name] = err2 ? [] : rows;
+        pending -= 1;
+        if (pending === 0) {
+          res.json(result);
+        }
+      });
+    });
+  });
+});
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
 });
